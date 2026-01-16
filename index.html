@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empathetic AI in Elderly Care - Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- 
+        Palette: Future Clinical
+        Primary: #4F46E5 (Indigo 600)
+        Secondary: #06B6D4 (Cyan 500)
+        Accent: #F43f5E (Rose 500)
+        Background: #F0F9FF (Sky 50)
+        Surface: #FFFFFF (White)
+    -->
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F0F9FF;
+            color: #1E293B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #4F46E5, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 2px;
+            height: 2rem;
+            background-color: #CBD5E1;
+            transform: translateX(-50%);
+        }
+        @media (min-width: 768px) {
+            .step-connector::after {
+                top: 50%;
+                left: 100%;
+                width: 2rem;
+                height: 2px;
+                transform: translateY(-50%);
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <header class="bg-white pb-12 pt-16 px-4 sm:px-6 lg:px-8 border-b border-indigo-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-indigo-600 font-bold tracking-wide uppercase text-sm mb-2">Clinical Agentic AI Assistant</h2>
+            <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">
+                <span class="gradient-text">The Cognitive Partner</span><br>
+                in Elderly Care
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-600">
+                Moving beyond administrative automation to a true partnership. Bridging high-dimensional clinical data with the human nuance of the "lived experience."
+            </p>
+        </div>
+    </header>
+
+    <!-- Section 1: The Dual Crisis -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="flex items-center mb-4">
+                    <span class="bg-rose-100 text-rose-600 p-2 rounded-lg font-bold mr-3">01</span>
+                    <h2 class="text-3xl font-bold text-slate-800">The Dual Crisis</h2>
+                </div>
+                <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                    Healthcare systems face an escalating challenge: an aging population with complex multimorbidities and a nursing workforce suffering from burnout. Current digital tools are task-centric, adding to the cognitive load rather than alleviating it.
+                </p>
+                <div class="bg-white p-6 rounded-xl border-l-4 border-rose-500 card-shadow">
+                    <h3 class="font-bold text-rose-600 mb-2">The Problem</h3>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex items-start">
+                            <span class="text-rose-500 mr-2">⚠</span> 
+                            High patient loads reduce time for empathy.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-rose-500 mr-2">⚠</span> 
+                            Clinical data is fragmented across EHRs.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-rose-500 mr-2">⚠</span> 
+                            Nurses must balance rigorous tasks with emotional needs.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Visualization: Radar Chart Comparison -->
+            <div class="bg-white p-6 rounded-2xl card-shadow">
+                <h3 class="text-lg font-bold text-center mb-2 text-slate-700">Shift in Nurse Focus</h3>
+                <p class="text-sm text-center text-slate-500 mb-4">Targeting a shift from Documentation to Empathy</p>
+                <div class="chart-container">
+                    <canvas id="burdenChart"></canvas>
+                </div>
+                <p class="text-xs text-center mt-4 text-slate-400">Data visualization based on proposed AI impact goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Architecture & Workflow -->
+    <section class="bg-indigo-900 py-16 px-4 sm:px-6 lg:px-8 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <!-- decorative bg pattern -->
+            <div class="w-96 h-96 bg-cyan-400 rounded-full blur-3xl absolute -top-20 -left-20"></div>
+            <div class="w-96 h-96 bg-indigo-400 rounded-full blur-3xl absolute bottom-0 right-0"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="bg-indigo-800 text-cyan-300 py-1 px-3 rounded-full text-xs font-bold tracking-wider uppercase">Step 2: Architecture</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-4">How It Works</h2>
+                <p class="text-indigo-200 mt-2 max-w-2xl mx-auto">Integrating MedASR for high-precision speech recognition and MedGemma 1.5 for clinical reasoning.</p>
+            </div>
+
+            <!-- HTML/CSS Flowchart (NO MERMAID, NO SVG) -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                
+                <!-- Step 1 -->
+                <div class="bg-indigo-800/50 backdrop-blur-sm border border-indigo-700 p-6 rounded-xl relative step-connector md:last:after:hidden last:after:hidden">
+                    <div class="text-4xl mb-4">🗣️</div>
+                    <h3 class="font-bold text-cyan-400 text-lg mb-2">1. Input</h3>
+                    <p class="text-sm text-indigo-200">Real-time patient dialogue captured alongside Historical EHR Data.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-indigo-800/50 backdrop-blur-sm border border-indigo-700 p-6 rounded-xl relative step-connector md:last:after:hidden last:after:hidden">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <h3 class="font-bold text-cyan-400 text-lg mb-2">2. Processing</h3>
+                    <p class="text-sm text-indigo-200"><strong class="text-white">MedASR</strong> transcribes audio. <strong class="text-white">RAG</strong> retrieves relevant medical history.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-indigo-800/50 backdrop-blur-sm border border-indigo-700 p-6 rounded-xl relative step-connector md:last:after:hidden last:after:hidden">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="font-bold text-cyan-400 text-lg mb-2">3. Reasoning</h3>
+                    <p class="text-sm text-indigo-200"><strong class="text-white">MedGemma 1.5</strong> synthesizes context, detecting urgency and clinical signals.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-indigo-800/50 backdrop-blur-sm border border-indigo-700 p-6 rounded-xl relative">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="font-bold text-cyan-400 text-lg mb-2">4. Output</h3>
+                    <p class="text-sm text-indigo-200">Generates structured SOAP Notes, Urgency Vectors, and Actionable Steps.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Output Engine -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white my-12 rounded-3xl shadow-xl border border-slate-100">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Visualization: Doughnut Chart -->
+            <div class="flex flex-col justify-center">
+                <h3 class="text-2xl font-bold text-slate-800 mb-2">Clinical Signal Detection</h3>
+                <p class="text-slate-600 mb-6">The AI categorizes inputs into Urgency Vectors, allowing nurses to prioritize care effectively.</p>
+                <div class="chart-container">
+                    <canvas id="urgencyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Content: Simulated Output -->
+            <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                <h3 class="text-indigo-600 font-bold uppercase text-xs mb-4 tracking-wider">Simulated AI Output Example</h3>
+                
+                <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-amber-500 mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-slate-800">Urgency Vector</span>
+                        <span class="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-bold">MEDIUM</span>
+                    </div>
+                    <p class="text-sm text-slate-600">Patient expressing indirect signs of anxiety regarding medication side effects.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Suggested Nurse Action:</h4>
+                        <p class="text-sm text-slate-600 mt-1">Review recent dosage changes and initiate "teach-back" method to verify patient understanding.</p>
+                    </div>
+                    <div class="border-t border-slate-200 pt-4">
+                        <h4 class="font-bold text-slate-800 text-sm">SOAP Note Draft:</h4>
+                        <p class="text-xs font-mono text-slate-500 mt-2 bg-slate-100 p-3 rounded">
+                            S: Patient states "I don't feel like myself."<br>
+                            O: BP 130/85. Slight tremor noted.<br>
+                            A: Possible adverse reaction or anxiety.<br>
+                            P: Monitor vitals q4h. Consult physician.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Evaluation Framework -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="bg-cyan-100 text-cyan-700 py-1 px-3 rounded-full text-xs font-bold tracking-wider uppercase">Step 4: Validation</span>
+            <h2 class="text-3xl font-bold text-slate-800 mt-4">Measuring Success</h2>
+            <p class="text-slate-600 mt-2">A comprehensive framework ensures the system is safe, effective, and beneficial.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Bar Chart: Evaluation Metrics -->
+            <div class="bg-white p-6 rounded-2xl card-shadow">
+                <h3 class="font-bold text-slate-700 mb-4 text-center">Evaluation Dimensions</h3>
+                <div class="chart-container">
+                    <canvas id="evalChart"></canvas>
+                </div>
+                <p class="text-xs text-center mt-4 text-slate-400">Relative weighting of evaluation priorities.</p>
+            </div>
+
+            <!-- Ethical Guardrails -->
+            <div class="grid grid-cols-1 gap-4">
+                <div class="bg-white p-5 rounded-xl card-shadow border-l-4 border-indigo-500">
+                    <h4 class="font-bold text-indigo-700 flex items-center"><span class="text-xl mr-2">⚖️</span> Human-in-the-loop</h4>
+                    <p class="text-sm text-slate-600 mt-1">The AI is strictly advisory. All final clinical decisions remain with the nurse.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl card-shadow border-l-4 border-cyan-500">
+                    <h4 class="font-bold text-cyan-700 flex items-center"><span class="text-xl mr-2">🔒</span> Data Sovereignty</h4>
+                    <p class="text-sm text-slate-600 mt-1">Local deployment models ensure patient data privacy under HIPAA/GDPR.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl card-shadow border-l-4 border-emerald-500">
+                    <h4 class="font-bold text-emerald-700 flex items-center"><span class="text-xl mr-2">🔍</span> Explainability</h4>
+                    <p class="text-sm text-slate-600 mt-1">Every suggestion is linked to a verifiable data source within the EHR.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-white text-2xl font-bold mb-4">Future Outlook</h2>
+            <p class="max-w-2xl mx-auto mb-8">
+                The integration of empathetic, agentic AI represents a shift from administrative automation to cognitive partnership. By handling the "data heavy lifting," we empower nurses to provide higher-quality, more personalized care.
+            </p>
+            <p class="text-xs">
+                Generated from "An Empathetic Clinical Agentic AI Assistant to Support Elderly Care Nursing" (plan.pdf)
+            </p>
+            <!-- Confirmation of constraints -->
+            <!-- NO SVG USED. NO MERMAID JS USED. -->
+        </div>
+    </footer>
+
+    <!-- Scripts for Charts -->
+    <script>
+        // --- UTILITY: Label Wrapping Logic for Chart.js ---
+        function splitLabel(label, maxLength = 16) {
+            if (typeof label !== 'string') return label;
+            if (label.length <= maxLength) return label;
+
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLength) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        function processLabels(labels) {
+            return labels.map(label => splitLabel(label));
+        }
+
+        // --- COMMON CONFIG: Tooltip Callback ---
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Radar Chart (Burden Shift) ---
+        const ctxBurden = document.getElementById('burdenChart').getContext('2d');
+        const burdenLabels = ["Documentation Time", "Administrative Tasks", "Clinical Analysis", "Patient Empathy", "Safety Checks"];
+        
+        new Chart(ctxBurden, {
+            type: 'radar',
+            data: {
+                labels: processLabels(burdenLabels),
+                datasets: [{
+                    label: 'Current Workflow',
+                    data: [90, 85, 40, 30, 70],
+                    fill: true,
+                    backgroundColor: 'rgba(244, 63, 94, 0.2)', // Rose with opacity
+                    borderColor: 'rgb(244, 63, 94)',
+                    pointBackgroundColor: 'rgb(244, 63, 94)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(244, 63, 94)'
+                }, {
+                    label: 'AI-Assisted Workflow',
+                    data: [30, 25, 85, 90, 95],
+                    fill: true,
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)', // Cyan with opacity
+                    borderColor: 'rgb(6, 182, 212)',
+                    pointBackgroundColor: 'rgb(6, 182, 212)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(6, 182, 212)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: {
+                        borderWidth: 3
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: false
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: {
+                            display: false 
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltip,
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: Doughnut (Urgency Vectors) ---
+        const ctxUrgency = document.getElementById('urgencyChart').getContext('2d');
+        const urgencyLabels = ["Low Urgency (Routine)", "Medium Urgency (Monitor)", "High Urgency (Action Required)"];
+
+        new Chart(ctxUrgency, {
+            type: 'doughnut',
+            data: {
+                labels: processLabels(urgencyLabels),
+                datasets: [{
+                    label: 'Predicted Distribution',
+                    data: [65, 25, 10],
+                    backgroundColor: [
+                        '#CBD5E1', // Low - Slate
+                        '#F59E0B', // Medium - Amber
+                        '#F43F5E'  // High - Rose
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: commonTooltip,
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: Bar Chart (Evaluation Framework) ---
+        const ctxEval = document.getElementById('evalChart').getContext('2d');
+        const evalLabels = ["Context Recall", "Missed Signal Reduction", "Time-on-Task Reduction", "Perceived Empathy", "Hallucination Rate (Low)"];
+
+        new Chart(ctxEval, {
+            type: 'bar',
+            data: {
+                labels: processLabels(evalLabels),
+                datasets: [{
+                    label: 'Importance Weighting',
+                    data: [90, 95, 85, 80, 100],
+                    backgroundColor: [
+                        'rgba(79, 70, 229, 0.7)',
+                        'rgba(79, 70, 229, 0.7)',
+                        'rgba(6, 182, 212, 0.7)',
+                        'rgba(6, 182, 212, 0.7)',
+                        'rgba(16, 185, 129, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(79, 70, 229)',
+                        'rgb(79, 70, 229)',
+                        'rgb(6, 182, 212)',
+                        'rgb(6, 182, 212)',
+                        'rgb(16, 185, 129)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            display: false
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltip,
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
